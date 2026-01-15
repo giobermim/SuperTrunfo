@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SuperTrunfo de Celebridades</title>
+  
+  <!-- Aqui a gente puxa o CSS que tem todo o design -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Tela Inicial -->
+    <div id="startScreen" class="start-screen">
+      <div class="logo">🎵</div>
+      <h1 class="game-title">SuperTrunfo de Celebridades</h1>
+
+      <!-- Todos os áudios usados no jogo -->
+      <audio id="audioAcerto" src="audio/audio_acerto.mp3"></audio>
+      <audio id="audioErro" src="audio/audio_erro.mp3"></audio>
+      <audio id="audioVitoria" src="audio/audio_vitoria.mp3"></audio>
+      <audio id="audioDerrota" src="audio/audio_derrota.mp3"></audio>
+      <audio id="audioFundo" src="audio/audio_fundo.mp3" loop></audio>
+
+      <!-- Regras do jogo -->
+      <div class="rules-section">
+        <h2 class="rules-title"><span>📋</span> Como Jogar</h2>
+        <ul class="rules-list">
+          <li><span class="rule-icon">🎯</span><span><strong>Objetivo:</strong> Chegue a <strong>7 pontos</strong> primeiro.</span></li>
+          <li><span class="rule-icon">🃏</span><span><strong>Cartas:</strong> Cada card tem Tempo de carreira, Voz, Dança, Fama e Moda.</span></li>
+          <li><span class="rule-icon">⚡</span><span><strong>Sua vez:</strong> Escolha um atributo da sua carta.</span></li>
+          <li><span class="rule-icon">🏆</span><span><strong>Vitória:</strong> Valor maior ganha 1 ponto (empate não pontua).</span></li>
+          <li><span class="rule-icon">🎮</span><span><strong>Dica:</strong> Olhe os números antes de escolher 😉</span></li>
+        </ul>
+      </div>
+
+      <div style="margin-top:30px;">
+        <button class="btn" onclick="startGame()">🚀 Começar Jogo</button>
+      </div>
+    </div>
+
+    <!-- Tela do Jogo -->
+    <div id="gameScreen" class="game-screen">
+      <button class="back-btn" onclick="backToStart()">← Voltar</button>
+
+      <h1>🎮 SuperTrunfo de Celebridades</h1>
+
+      <!-- Placar -->
+      <div class="score-board">
+        <div class="score"><strong>Você:</strong> <span id="playerScore">0</span></div>
+        <div class="score"><strong>Bot:</strong> <span id="botScore">0</span></div>
+        <div class="score-target">Primeiro a chegar em 7 pontos vence!</div>
+      </div>
+
+      <!-- Botões -->
+      <div class="controls">
+        <button class="btn" id="compareBtn" onclick="compareStats()" disabled>Comparar</button>
+        <button class="btn" id="nextRoundBtn" onclick="nextRound()" style="display:none;">Próxima Rodada</button>
+        <button class="btn btn-secondary" onclick="resetGame()">Novo Jogo</button>
+      </div>
+
+      <!-- Mensagem de vitória/derrota/empate -->
+      <div id="message" class="message" style="display:none;"></div>
+
+      <!-- Cartas -->
+      <div class="game-board">
+        <div class="player-section">
+          <h2 class="player-title">🎯 Sua Carta</h2>
+          <div id="playerCard" class="card"></div>
+        </div>
+
+        <div class="player-section">
+          <h2 class="player-title">🤖 Carta do Bot</h2>
+          <div id="botCard" class="card">
+            <div class="bot-card-hidden">
+              <div>
+                <div style="font-size:3em; margin-bottom:10px;">🎴</div>
+                <div>Carta do Bot</div>
+                <div style="font-size:.8em; margin-top:10px; opacity:.8;">Faça sua jogada primeiro!</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div> <!-- game-board -->
+    </div> <!-- gameScreen -->
+  </div> <!-- container -->
+
+  <!-- Aqui a gente puxa o JavaScript que faz o jogo funcionar -->
+  <script src="script.js"></script>
+</body>
+</html>
